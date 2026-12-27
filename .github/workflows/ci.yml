@@ -1,0 +1,29 @@
+name: NakedABI CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: alire-project/setup-alire@v4
+        with:
+          toolchain: gnat_native
+      - name: Build and run NakedABI tests
+        run: |
+          gprbuild -P nakedabi.gpr -p
+          ./build/bin/test_nakedabi
+      - name: Compile C freestanding SDK & PoC
+        run: |
+          clang -std=c11 -ffreestanding -fno-builtin -Wall -Wextra -Werror -Isdk/c/include \
+            -c examples/hello_c/main.c -o /tmp/hello_c.o
+          clang -std=c11 -ffreestanding -fno-builtin -Wall -Wextra -Werror -Isdk/c/include \
+            -c sdk/c/naked_start.c -o /tmp/start_c.o
+      - name: Compile Rust no_std SDK & PoC
+        run: |
+          rustc --edition=2021 --crate-type=rlib --crate-name nakedabi sdk/rust/nakedabi/src/lib.rs -o /tmp/libnakedabi.rlib
+          rustc --edition=2021 --crate-type=staticlib -C panic=abort --extern nakedabi=/tmp/libnakedabi.rlib examples/hello_rust/src/lib.rs -o /tmp/libhello_rust.a

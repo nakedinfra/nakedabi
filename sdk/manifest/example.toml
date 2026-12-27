@@ -1,0 +1,22 @@
+[application]
+name = "example"
+version = "1.0.0"
+abi_version = 1
+arch = "x86_64"
+
+[resources]
+memory_bytes = 1048576
+cpu_budget_us = 1000
+cpu_period_us = 10000
+cpu_mode = "fractional"
+
+[capabilities]
+memory = true
+network = true
+storage = false
+bus = true
+time = true
+task = true
+event = true
+log = true
+cap_drop = true
