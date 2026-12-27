@@ -37,16 +37,16 @@ pub const BootInfo = extern struct {
     cpu_period_us: u64,
 };
 
-pub extern "C" fn naked_app_negotiate(requested_version: u32) callconv(.c) Status;
-pub extern "C" fn naked_app_exit(code: Status) callconv(.c) void;
-pub extern "C" fn naked_mem_alloc(tenant_id: u32, size: u32, out_handle: *u32) callconv(.c) Status;
-pub extern "C" fn naked_mem_free(tenant_id: u32, handle: u32) callconv(.c) Status;
-pub extern "C" fn naked_bus_send(channel_id: u32, caller_id: u32, buf: [*]const u8, len: u32) callconv(.c) Status;
-pub extern "C" fn naked_bus_recv(channel_id: u32, caller_id: u32, out_buf: [*]u8, cap: u32, out_len: *u32) callconv(.c) Status;
-pub extern "C" fn naked_log_write(tenant_id: u32, msg: [*]const u8, len: u32) callconv(.c) Status;
-pub extern "C" fn naked_time_now_ns(tenant_id: u32, out_ns: *u64) callconv(.c) Status;
-pub extern "C" fn naked_task_charge_us(tenant_id: u32, used_us: u64) callconv(.c) Status;
-pub extern "C" fn naked_cap_drop(tenant_id: u32, drop_mask: CapMask) callconv(.c) Status;
+pub extern fn naked_app_negotiate(requested_version: u32) callconv(.c) Status;
+pub extern fn naked_app_exit(code: Status) callconv(.c) void;
+pub extern fn naked_mem_alloc(tenant_id: u32, size: u32, out_handle: *u32) callconv(.c) Status;
+pub extern fn naked_mem_free(tenant_id: u32, handle: u32) callconv(.c) Status;
+pub extern fn naked_bus_send(channel_id: u32, caller_id: u32, buf: [*]const u8, len: u32) callconv(.c) Status;
+pub extern fn naked_bus_recv(channel_id: u32, caller_id: u32, out_buf: [*]u8, cap: u32, out_len: *u32) callconv(.c) Status;
+pub extern fn naked_log_write(tenant_id: u32, msg: [*]const u8, len: u32) callconv(.c) Status;
+pub extern fn naked_time_now_ns(tenant_id: u32, out_ns: *u64) callconv(.c) Status;
+pub extern fn naked_task_charge_us(tenant_id: u32, used_us: u64) callconv(.c) Status;
+pub extern fn naked_cap_drop(tenant_id: u32, drop_mask: CapMask) callconv(.c) Status;
 
 pub fn log(tenant_id: u32, msg: []const u8) Status {
     return naked_log_write(tenant_id, msg.ptr, @intCast(msg.len));
