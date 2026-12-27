@@ -41,7 +41,8 @@ project NakedABI_Kernel is
          "-Wl,--build-id=none",
          Project'Project_Dir & "build/kernel/c_hello.o",
          Project'Project_Dir & "build/kernel/c_pub.o",
-         Project'Project_Dir & "build/kernel/zig_sub.o");
+         Project'Project_Dir & "build/kernel/zig_sub.o",
+         Project'Project_Dir & "build/kernel/rust_hello.o");
       for Trailing_Switches ("Ada") use ("-lgcc");
    end Linker;
 end NakedABI_Kernel;

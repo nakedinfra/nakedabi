@@ -10,7 +10,7 @@ fn panic(_info: &PanicInfo) -> ! {
 }
 
 #[no_mangle]
-pub extern "C" fn naked_main(boot: *const BootInfo) -> Status {
+pub extern "C" fn naked_rust_main(boot: *const BootInfo) -> Status {
     if boot.is_null() {
         return ERR_UNAUTHORIZED;
     }

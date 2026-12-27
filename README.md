@@ -28,7 +28,7 @@ C / C++ / Rust (no_std) / Zig / Ada-SPARK / TinyGo
 | Rust `#![no_std]` SDK & PoC (`sdk/rust/`, `examples/hello_rust/`) | **Verified** | Compiles cleanly with `rustc -C panic=abort` |
 | Zig freestanding SDK & PoC (`sdk/zig/`, `examples/hello_zig/`) | **Verified** | Compiles cleanly with Zig `0.17.1` (`callconv(.c)`) |
 | TLA+ model (`specs/NakedABI.tla`) | **Authored** | Safety invariants modeled (TLC run pending CI) |
-| Live bare-metal QEMU multi-language runner (`nakedabi_kernel.elf`, **49 KB**) | **Verified live in QEMU** | `x86_64` zero OS/libc/POSIX: C Hello World, **C → Zig `NakedBus` pub/sub**, live `ERR_OUT_OF_MEM`, `ERR_CPU_EXHAUST`, `ERR_UNAUTHORIZED` enforcement |
+| Live bare-metal QEMU multi-language runner (`nakedabi_kernel.elf`, **50 KB**) | **Verified live in QEMU** | `x86_64` zero OS/libc/POSIX: **C + Rust `#![no_std]` + Zig `0.17.1` + SPARK/Ada**, **C → Zig `NakedBus` pub/sub**, live `ERR_OUT_OF_MEM`, `ERR_CPU_EXHAUST`, `ERR_UNAUTHORIZED` enforcement |
 | Live `NakedHyper` hypercall gateway (hardware-isolated untrusted cells) | **Planned (next milestone)** | Guest linker scripts (`x86_64`, `aarch64`) ready; hypercall trap wiring into `NakedHyper` pending |
 | `naked_net` / `naked_storage` full ABI shims | **Planned** | Constants and capability bits (`CAP_NET`, `CAP_STORAGE`) defined; reusing `NakedCore.Networking` & `NakedCore.Storage` |
 

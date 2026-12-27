@@ -28,6 +28,9 @@ procedure NakedABI_Kernel_Main is
    function Zig_Bus_Sub (Boot : access constant Boot_Info) return Status_T
      with Import, Convention => C, External_Name => "naked_zig_subscribe";
 
+   function Rust_Hello_Main (Boot : access constant Boot_Info) return Status_T
+     with Import, Convention => C, External_Name => "naked_rust_main";
+
    Boot_C   : aliased Boot_Info;
    Boot_Zig : aliased Boot_Info;
    St       : Status_T;
@@ -57,6 +60,13 @@ begin
    St := C_Hello_Main (Boot_C'Access);
    if St /= OK then
       NakedCore.Boot.Panic ("C PoC failed");
+   end if;
+
+   --  1b. Run Rust no_std PoC
+   Ser.Put_String ("[T1/Rs]  ");
+   St := Rust_Hello_Main (Boot_C'Access);
+   if St /= OK then
+      NakedCore.Boot.Panic ("Rust no_std PoC failed");
    end if;
 
    --  2. Cross-language NakedBus: C publisher (T1) -> Zig subscriber (T2)
