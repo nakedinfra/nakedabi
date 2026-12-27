@@ -10,9 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: alire-project/setup-alire@v4
-        with:
-          toolchain: gnat_native
+      - name: Install GNAT, gprbuild & clang
+        run: sudo apt-get update && sudo apt-get install -y gnat gprbuild clang
       - name: Build and run NakedABI tests
         run: |
           gprbuild -P nakedabi.gpr -p
