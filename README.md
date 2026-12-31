@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.svg" alt="NakedABI logo" width="128" height="128" />
+</p>
+
 # NakedABI (`v1.0`)
 
 **One formally verifiable infrastructure core. Multiple programming languages. Zero conventional operating system dependency.**
